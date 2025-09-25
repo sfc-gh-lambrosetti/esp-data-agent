@@ -1,0 +1,629 @@
+name: BRAZE_CUSTOMER_ENGAGMENT
+description: This is a semantic view that has both a customer table and braze email events, including the campaign metadata, email send, email, open, email click, and email unsubscribe.
+tables:
+  - name: CAMPAIGN_CHANGELOGS
+    base_table:
+      database: BRAZE_AGENT
+      schema: SYNTHETIC
+      table: CAMPAIGN_CHANGELOGS
+    dimensions:
+      - name: ID
+        description: Unique identifier for a marketing campaign.
+        expr: ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - CMP-0002
+          - CMP-0118
+          - CMP-0184
+      - name: NAME
+        description: This column captures the history of changes made to various marketing campaigns, with each entry including the type of marketing channel used (Email), the specific campaign name (e.g. HIGH_YIELD_SAVINGS, CASHBACK_CARD, AUTO_LOAN), and the date the change was made.
+        expr: NAME
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - Email - HIGH_YIELD_SAVINGS - 2025-09-06
+          - Email - CASHBACK_CARD - 2025-09-01
+          - Email - AUTO_LOAN - 2025-09-08
+    facts:
+      - name: TIME
+        description: Unix timestamp representing the date and time when a change was  made to a campaign.
+        expr: TIME
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '1752703342'
+          - '1750975342'
+          - '1751752942'
+    primary_key:
+      columns:
+        - ID
+  - name: CUSTOMER_BASE
+    base_table:
+      database: BRAZE_AGENT
+      schema: SYNTHETIC
+      table: CUSTOMER_BASE
+    dimensions:
+      - name: CITY
+        description: The city where the customer is located.
+        expr: CITY
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - Lopezside
+          - Campbellhaven
+          - South Brianafort
+      - name: CUSTOMER_VALUE_TIER
+        description: A categorization of a customer's value to the business, indicating their level of importance and potential for future revenue, with tiers including Medium, Low, and High.
+        expr: CUSTOMER_VALUE_TIER
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - Medium
+          - Low
+          - High
+      - name: ELIGIBLE_AUTO_FINANCE
+        description: Indicates whether the customer is eligible for auto financing.
+        expr: ELIGIBLE_AUTO_FINANCE
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+          - 'FALSE'
+      - name: ELIGIBLE_CASHBACK_CARD
+        description: Indicates whether the customer is eligible for a cashback card, with TRUE signifying elibility and FALSE indicating ineligibility.
+        expr: ELIGIBLE_CASHBACK_CARD
+        data_type: BOOLEAN
+        sample_values:
+          - 'FALSE'
+          - 'TRUE'
+      - name: ELIGIBLE_HIGH_YIELD_SAVINGS
+        description: Indicates whether the customer is eligible for a high-yield savings account.
+        expr: ELIGIBLE_HIGH_YIELD_SAVINGS
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+      - name: ELIGIBLE_HOME_LOAN
+        description: Indicates whether the customer is eligible for a home loan based on their crditworthiness and other financial criteria.
+        expr: ELIGIBLE_HOME_LOAN
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+          - 'FALSE'
+      - name: ELIGIBLE_TRAVEL_CARD
+        description: Indicates whether the customer is eligible for a travel card, with TRUE signifying elibility and FALSE indicating ineligibility.
+        expr: ELIGIBLE_TRAVEL_CARD
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+          - 'FALSE'
+      - name: EMPLOYMENT_STATUS
+        description: The employment status of the customer, indicating whether they are currently employed, self-employed, or retired.
+        expr: EMPLOYMENT_STATUS
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - Self-Employed
+          - Retired
+          - Employed
+      - name: HAS_CHECKING
+        description: Indicates whether the customer has a checking account with the bank.
+        expr: HAS_CHECKING
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+          - 'FALSE'
+      - name: HAS_CREDIT_CARD
+        description: Indicates whether the customer has a credit card on file with the company.
+        expr: HAS_CREDIT_CARD
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+          - 'FALSE'
+      - name: HAS_SAVINGS
+        description: Indicates whether the customer has a savings account with the bank.
+        expr: HAS_SAVINGS
+        data_type: BOOLEAN
+        sample_values:
+          - 'FALSE'
+          - 'TRUE'
+      - name: HOME_OWNERSHIP
+        expr: HOME_OWNERSHIP
+        data_type: VARCHAR(16777216)
+      - name: LIFE_STAGE
+        description: A categorization of a customer's life stage, indicating their current career or life status, which can be used to tailor marketing efforts and product offerings to their specific needs and preferences.
+        expr: LIFE_STAGE
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - Early Career
+          - Established
+          - Retired
+      - name: MARKETING_OPT_IN
+        description: Indicates whether the customer has opted in to receive marketing communications from the company.
+        expr: MARKETING_OPT_IN
+        data_type: BOOLEAN
+        sample_values:
+          - 'TRUE'
+          - 'FALSE'
+      - name: PREFERRED_CHANNEL
+        description: The customer's preferred method of communication, indicating how they would like to receive notifications and updates from the company.
+        expr: PREFERRED_CHANNEL
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - sms
+          - mobile_push
+          - email
+      - name: SEGMENT
+        description: Customer segment categorization, indicating the type of customer based on their behavior and preferences, such as frequent travelers, everyday shoppers, or price-conscious savers.
+        expr: SEGMENT
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - Traveler
+          - Everyday
+          - Saver
+      - name: STATE
+        description: The two-letter abbreviation for the state where the customer resides.
+        expr: STATE
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - NE
+          - AL
+          - WA
+    time_dimensions:
+      - name: SIGNUP_DATE
+        description: Date when the customer signed up for the service.
+        expr: SIGNUP_DATE
+        data_type: DATE
+        sample_values:
+          - '2021-03-31'
+          - '2022-06-08'
+          - '2020-11-26'
+    facts:
+      - name: AGE
+        description: The age of the customer in years.
+        expr: AGE
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '32'
+          - '39'
+          - '26'
+      - name: CHECKING_BALANCE
+        description: The current balance in the customer's checking account.
+        expr: CHECKING_BALANCE
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '21022.8'
+          - '25762.84'
+          - '6995.95'
+      - name: CREDIT_BALANCE
+        description: The outstanding balance of credit available to the customer.
+        expr: CREDIT_BALANCE
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '10774.76'
+          - '10948.19'
+          - '1872.58'
+      - name: CREDIT_LIMIT
+        description: The maximum amount of credit that a customer is allowed to use for purchases.
+        expr: CREDIT_LIMIT
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '41600'
+          - '12500'
+          - '34800'
+      - name: CREDIT_SCORE
+        description: A three-digit number representing a customer's creditworthiness, with higher scores indicating a better credit history and a lower risk for lending or credit.
+        expr: CREDIT_SCORE
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '709'
+          - '674'
+          - '774'
+      - name: CUSTOMER_ID
+        description: Unique identifier for each customer in the customer base.
+        expr: CUSTOMER_ID
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '1303397'
+          - '8242753'
+          - '3649795'
+      - name: DTI
+        description: Debt-to-Income ratio, represnting the percentage of a customer's monthly gross income that goes towards paying debts.
+        expr: DTI
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '0.234'
+          - '0.223'
+          - '0.3'
+      - name: INCOME
+        description: The annual household income of the  customer.
+        expr: INCOME
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '54002'
+          - '101340'
+          - '179089'
+      - name: NUM_CREDIT_CARDS
+        description: The number of credit cards held by a customer.
+        expr: NUM_CREDIT_CARDS
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '0'
+          - '2'
+          - '3'
+      - name: RISK_SCORE
+        description: A numerical score indicating the level of risk associated with a customer, with higher values representing a greater likelihood of default, churn, or other undesirable behavior.
+        expr: RISK_SCORE
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '25'
+          - '2'
+          - '47'
+      - name: SAVINGS_BALANCE
+        description: The current balance in the customer's savings account.
+        expr: SAVINGS_BALANCE
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '84986.61'
+          - '5077.23'
+          - '40563.49'
+      - name: TENURE_MONTHS
+        description: The number of months a customer has been with the company.
+        expr: TENURE_MONTHS
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '1'
+          - '29'
+          - '14'
+      - name: TXN_AVG_AMOUNT
+        description: The average transaction amount spent by a customer.
+        expr: TXN_AVG_AMOUNT
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '1509.13'
+          - '528.54'
+          - '1179.63'
+      - name: TXN_COUNT
+        description: The total number of transactions made by a customer.
+        expr: TXN_COUNT
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '9'
+          - '5'
+          - '39'
+      - name: TXN_FREQ_PER_MONTH
+        description: The average number of transactions a customer makes per month.
+        expr: TXN_FREQ_PER_MONTH
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '0.786'
+          - '2.118'
+          - '40'
+      - name: TXN_TOTAL_AMOUNT
+        description: The total amount spent by a customer in a transaction.
+        expr: TXN_TOTAL_AMOUNT
+        data_type: FLOAT
+        access_modifier: public_access
+        sample_values:
+          - '29848.94'
+          - '41391.09'
+          - '9506.44'
+      - name: TXN_TREND_ENTERTAINMENT
+        description: This column represents the customer's transaction trend in the entertainment category, indicating whether their spending in this category is increasing, decreasing, or stable over time. A value of -2 indicates a significant decrease, -1 a slight decrease, and 2 a significant increase.
+        expr: TXN_TREND_ENTERTAINMENT
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '-1'
+          - '-2'
+          - '2'
+      - name: TXN_TREND_GROCERIES
+        description: This column represents the trend of a customer's transaction behavior in the groceries category, with values indicating a decrease (-1), no change (0), or increase (1) in their grocery transactions over time.
+        expr: TXN_TREND_GROCERIES
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '0'
+          - '-1'
+          - '1'
+      - name: TXN_TREND_TRAVEL
+        description: Indicates the customer's travel transaction trend, where 2 represents an increasing trend, -2 represents a decreasing trend, and 0 represents a stable trend.
+        expr: TXN_TREND_TRAVEL
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '2'
+          - '-2'
+          - '0'
+      - name: TXN_TREND_UTILITIES
+        description: This column represents the customer's transaction trend in the utilities sector, indicating whether their spending is increasing (2), decreasing (-1), or remaining stable (0) over time.
+        expr: TXN_TREND_UTILITIES
+        data_type: NUMBER(38,0)
+        access_modifier: public_access
+        sample_values:
+          - '0'
+          - '2'
+          - '-1'
+    primary_key:
+      columns:
+        - CUSTOMER_ID
+  - name: EMAIL_CLICKS
+    base_table:
+      database: BRAZE_AGENT
+      schema: SYNTHETIC
+      table: EMAIL_CLICKS
+    dimensions:
+      - name: CAMPAIGN_ID
+        description: Unique identifier for the marketing campaign that the email click is associated with.
+        expr: CAMPAIGN_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - CMP-0118
+          - CMP-0169
+          - CMP-0113
+      - name: DISPATCH_ID
+        description: Unique identifier for the email dispatch that triggered the click event.
+        expr: DISPATCH_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - 80d82229-a071-4f78-b187-7b08e0096554
+          - 449b3bce-6d43-4688-8f03-a8a953f04492
+          - cc131178-2b56-422a-88d6-a84b5c5283fd
+      - name: EXTERNAL_USER_ID
+        description: Unique identifier for an external user who clicked on an email.
+        expr: EXTERNAL_USER_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - '5387901'
+          - '6381471'
+          - '397128'
+      - name: ID
+        description: Unique identifier for the email click event.
+        expr: ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - c5a2838f-ebd2-4f70-b656-e868d2bb6e3d
+          - a1eef845-76e8-4929-bca4-350dbc3c4b77
+          - e6ce9961-21b5-4c4c-b01c-530b16b6b1a9
+      - name: SEND_ID
+        description: Unique identifier for the email send that triggered the click event.
+        expr: SEND_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - b7b0c18f-55b1-4b5a-9ea8-54d5e90713d6
+          - cf134e4b-ac2b-477f-94f3-7b163b60cac7
+          - 03fb3f35-d7c3-410f-88ba-0202fa5bb448
+    time_dimensions:
+      - name: TIME
+        description: The date and time when an email was clicked by a user, in ISO 8601 format with millisecond precision and UTC timezone offset.
+        expr: TIME
+        data_type: TIMESTAMP_LTZ(9)
+        sample_values:
+          - 2025-09-02T15:52:22.779+0000
+          - 2025-04-10T01:40:22.779+0000
+          - 2025-08-09T17:36:22.779+0000
+    primary_key:
+      columns:
+        - EXTERNAL_USER_ID
+        - DISPATCH_ID
+  - name: EMAIL_OPENS
+    base_table:
+      database: BRAZE_AGENT
+      schema: SYNTHETIC
+      table: EMAIL_OPENS
+    dimensions:
+      - name: CAMPAIGN_ID
+        description: Unique identifier for the marketing campaign that the email was sent under.
+        expr: CAMPAIGN_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - CMP-0157
+          - CMP-0194
+          - CMP-0185
+      - name: EXTERNAL_USER_ID
+        description: Unique identifier for an external user who opened an email.
+        expr: EXTERNAL_USER_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - '8965123'
+          - '5169209'
+          - '1724498'
+      - name: ID
+        description: Unique identifier for the email open event, used to track individual email opens across multiple interactions.
+        expr: ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - 33948e8e-5a15-4000-be18-aae12f7cc378
+          - 6a075243-b7e8-4680-a1ce-4c024fb3cf0f
+          - 98fd7df9-0ae5-4b13-b781-640194bd4599
+      - name: SEND_ID
+        description: Unique identifier for the email send that triggered the open event.
+        expr: SEND_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - 965069ba-7058-4609-a20a-b075058e9056
+          - 864eda78-b2c8-413e-955c-ca6100335573
+          - 62b70bf3-186d-48f5-ad68-60284db2c1b0
+    time_dimensions:
+      - name: TIME
+        description: The date and time when an email was opened by the recipient.
+        expr: TIME
+        data_type: TIMESTAMP_LTZ(9)
+        sample_values:
+          - 2025-05-08T02:49:22.779+0000
+          - 2025-08-17T22:33:22.779+0000
+          - 2025-08-04T10:40:22.779+0000
+    primary_key:
+      columns:
+        - EXTERNAL_USER_ID
+  - name: EMAIL_SENDS
+    base_table:
+      database: BRAZE_AGENT
+      schema: SYNTHETIC
+      table: EMAIL_SENDS
+    dimensions:
+      - name: CAMPAIGN_ID
+        description: Unique identifier for a specific marketing campaign.
+        expr: CAMPAIGN_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - CMP-0064
+          - CMP-0066
+          - CMP-0184
+      - name: DEVICE_ID
+        description: Unique identifier for the device that the email was sent from.
+        expr: DEVICE_ID
+        data_type: VARCHAR(16777216)
+      - name: EXTERNAL_USER_ID
+        description: Unique identifier for an external user who sent an email.
+        expr: EXTERNAL_USER_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - '6248891'
+          - '3588585'
+          - '954935'
+      - name: ID
+        description: Unique identifier for the email send event.
+        expr: ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - 24479875-a109-451a-a5a0-3be201aa25cb
+          - 7cbb730a-6705-4965-bcec-c2b0af1bc266
+          - c0a66e9c-e88e-4e26-86e9-f53e3626faa3
+      - name: SEND_ID
+        description: Unique identifier for each email send.
+        expr: SEND_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - 6d90305a-4579-40a2-8431-5a476796413b
+          - 7397830f-09c8-4947-a811-ad3a97301716
+          - c80fa01f-0b7b-44a5-b5fa-87ae2acf470a
+    time_dimensions:
+      - name: TIME
+        description: The date and time when the email was sent.
+        expr: TIME
+        data_type: TIMESTAMP_LTZ(9)
+        sample_values:
+          - 2025-04-12T18:43:22.779+0000
+          - 2025-04-04T00:29:22.779+0000
+          - 2025-06-22T04:59:22.779+0000
+    primary_key:
+      columns:
+        - ID
+  - name: EMAIL_UNSUBSCRIBES
+    base_table:
+      database: BRAZE_AGENT
+      schema: SYNTHETIC
+      table: EMAIL_UNSUBSCRIBES
+    dimensions:
+      - name: CAMPAIGN_ID
+        description: Unique identifier for the marketing campaign that triggered the unsubscribe event.
+        expr: CAMPAIGN_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - CMP-0118
+          - CMP-0113
+          - CMP-0102
+      - name: DISPATCH_ID
+        description: Unique identifier for the dispatch or email campaign that triggered the unsubscribe event.
+        expr: DISPATCH_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - a9e9149d-ede6-486e-a1e6-bc6f5d68a185
+          - 28f95e08-6eec-496a-b331-dd3b68c08d5e
+          - 912490cd-a618-4e6f-b656-5b1d0a250039
+      - name: EXTERNAL_USER_ID
+        description: Unique identifier for an external user who has unsubscribed from receiving emails.
+        expr: EXTERNAL_USER_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - '6106975'
+          - '8818593'
+          - '8543497'
+      - name: ID
+        description: Unique identifier for the email unsubscribe record.
+        expr: ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - ed7b4d5e-41b9-40ad-af44-45e4c1071aec
+          - 860964de-bcb1-48f1-8418-83b169f93ea4
+          - 63b2abf3-825f-4f97-8f7d-ec4e99540ca7
+      - name: SEND_ID
+        description: Unique identifier for the email send that triggered the unsubscribe action.
+        expr: SEND_ID
+        data_type: VARCHAR(16777216)
+        sample_values:
+          - e2e8833f-6d43-4b99-9d6d-8be8550429f5
+          - 39ef43db-89ea-4c97-9611-910c1058adaa
+          - ad8a9e77-d5f9-43f7-8558-0872b10d69c1
+    time_dimensions:
+      - name: TIME
+        description: The date and time when a user unsubscribed from an email.
+        expr: TIME
+        data_type: TIMESTAMP_LTZ(9)
+        sample_values:
+          - 2025-06-10T01:03:22.779+0000
+          - 2025-09-24T14:56:22.779+0000
+          - 2025-05-14T04:30:22.779+0000
+    primary_key:
+      columns:
+        - EXTERNAL_USER_ID
+        - DISPATCH_ID
+relationships:
+  - name: CAMPAIGN_CLICKS
+    left_table: EMAIL_CLICKS
+    right_table: CAMPAIGN_CHANGELOGS
+    relationship_columns:
+      - left_column: CAMPAIGN_ID
+        right_column: ID
+  - name: CUSTOMER_CLICKS
+    left_table: EMAIL_CLICKS
+    right_table: CUSTOMER_BASE
+    relationship_columns:
+      - left_column: EXTERNAL_USER_ID
+        right_column: CUSTOMER_ID
+  - name: CAMPAIGN_OPENS
+    left_table: EMAIL_OPENS
+    right_table: CAMPAIGN_CHANGELOGS
+    relationship_columns:
+      - left_column: CAMPAIGN_ID
+        right_column: ID
+  - name: CUSTOMER_OPENS
+    left_table: EMAIL_OPENS
+    right_table: CUSTOMER_BASE
+    relationship_columns:
+      - left_column: EXTERNAL_USER_ID
+        right_column: CUSTOMER_ID
+  - name: CAMPAIGN_SENDS
+    left_table: EMAIL_SENDS
+    right_table: CAMPAIGN_CHANGELOGS
+    relationship_columns:
+      - left_column: CAMPAIGN_ID
+        right_column: ID
+  - name: CUSTOMER_SENDS
+    left_table: EMAIL_SENDS
+    right_table: CUSTOMER_BASE
+    relationship_columns:
+      - left_column: EXTERNAL_USER_ID
+        right_column: CUSTOMER_ID
+  - name: CAMPAIGN_UNSUBSCRIBES
+    left_table: EMAIL_UNSUBSCRIBES
+    right_table: CAMPAIGN_CHANGELOGS
+    relationship_columns:
+      - left_column: CAMPAIGN_ID
+        right_column: ID
+  - name: CUSTOMER_UNSUB
+    left_table: EMAIL_UNSUBSCRIBES
+    right_table: CUSTOMER_BASE
+    relationship_columns:
+      - left_column: EXTERNAL_USER_ID
+        right_column: CUSTOMER_ID
